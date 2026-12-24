@@ -1,0 +1,29 @@
+suite drift_metric_starter_vectors 0.1.0
+tool example_exact_tool 1.0.0
+jensen_shannon_distance_fully_separate_base_two pass expected 1 received 1 difference 0 tolerance 0.000001 within_tolerance
+jensen_shannon_distance_identical pass expected 0 received 0 difference 0 tolerance 0.000001 within_tolerance
+jensen_shannon_distance_worked_example pass expected 0.10990281338794586 received 0.10990281338794586 difference 0 tolerance 0.000001 within_tolerance
+jensen_shannon_divergence_empty_bin_base_ten pass expected 0.03252073586778317 received 0.03252073586778317 difference 0 tolerance 0.000001 within_tolerance
+jensen_shannon_divergence_fully_separate_base_two pass expected 1 received 1 difference 0 tolerance 0.000001 within_tolerance
+jensen_shannon_divergence_fully_separate_natural pass expected 0.6931471805599453 received 0.6931471805599453 difference 0 tolerance 0.000001 within_tolerance
+jensen_shannon_divergence_identical pass expected 0 received 0 difference 0 tolerance 0.000001 within_tolerance
+jensen_shannon_divergence_samples pass expected 0.10845859334434965 received 0.10845859334434965 difference 0 tolerance 0.000001 within_tolerance
+jensen_shannon_divergence_worked_example pass expected 0.012078628390585653 received 0.012078628390585653 difference 0 tolerance 0.000001 within_tolerance
+kullback_leibler_divergence_empty_bin_add_one_half pass expected 0.5739295274065402 received 0.5739295274065402 difference 0 tolerance 0.000001 within_tolerance
+kullback_leibler_divergence_identical pass expected 0 received 0 difference 0 tolerance 0.000001 within_tolerance
+kullback_leibler_divergence_worked_example pass expected 0.05232481437645478 received 0.05232481437645478 difference 0 tolerance 0.000001 within_tolerance
+kullback_leibler_divergence_worked_example_swapped_order pass expected 0.04575811092471784 received 0.04575811092471784 difference 0 tolerance 0.000001 within_tolerance
+l_infinity_distance_fully_separate pass expected 1 received 1 difference 0 tolerance 0.000001 within_tolerance
+l_infinity_distance_identical pass expected 0 received 0 difference 0 tolerance 0.000001 within_tolerance
+l_infinity_distance_worked_example pass expected 0.1 received 0.1 difference 0 tolerance 0.000001 within_tolerance
+population_stability_index_empty_bin_add_one_half pass expected 0.7752203800735229 received 0.7752203800735229 difference 0 tolerance 0.000001 within_tolerance
+population_stability_index_empty_bin_add_one_millionth pass expected 3.406877183360179 received 3.406877183360179 difference 0 tolerance 0.000001 within_tolerance
+population_stability_index_empty_bin_replace_one_ten_thousandth pass expected 1.5640268758028097 received 1.5640268758028097 difference 0 tolerance 0.000001 within_tolerance
+population_stability_index_identical pass expected 0 received 0 difference 0 tolerance 0.000001 within_tolerance
+population_stability_index_samples pass expected 0.6212266624470001 received 0.6212266624470001 difference 0 tolerance 0.000001 within_tolerance
+population_stability_index_worked_example pass expected 0.09808292530117263 received 0.09808292530117263 difference 0 tolerance 0.000001 within_tolerance
+count pass 22
+count differs 0
+count differs_by_convention 0
+count not_covered 0
+verdict conforms

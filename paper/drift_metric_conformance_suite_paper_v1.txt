@@ -1,0 +1,103 @@
+Drift Metric Conformance Suite: Fixed Test Vectors That Show What a Drift Score Means
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+ABSTRACT
+
+Drift means that live data has changed compared with the data a model was trained on.
+
+A drift metric is a number that scores how different two sets of values are.
+
+The same metric name can stand for different calculations, so two tools can report very different scores for the same data.
+
+This paper announces drift_metric_conformance_suite, a small open source program that publishes fixed inputs with exact expected values and every setting declared, and that checks a results file written by any other tool.
+
+Version 0.1.0 covers five metrics with 22 test vectors, and everything reported here was measured on one Linux machine.
+
+THE PROBLEM
+
+A score depends on how values are grouped into bins (histogram buckets), on the logarithm base, on smoothing (an amount added so that empty bins do not break the arithmetic), on which input comes first, and on whether a divergence or its square root is returned.
+
+One shipped pair of vectors shows the size of the effect.
+
+The reference counts are 50, 50, and 0, and the current counts are 40, 40, and 20.
+
+With 0.5 added to every count, the population stability index is 0.7752203800735229.
+
+With 0.000001 added to every count, it is 3.406877183360179.
+
+WHAT THE TOOL DOES
+
+A test vector states its inputs, its settings, its expected value, and a tolerance, which is the largest difference that still counts as agreement.
+
+The five metrics are the Jensen-Shannon divergence, the Jensen-Shannon distance (its square root), the Kullback-Leibler divergence, the population stability index, and the L-infinity distance (the largest change in the share of any one category).
+
+The check command reads a results file in the comma-separated values (CSV) or JavaScript Object Notation (JSON) form and gives each vector one of four verdicts: pass, differs, differs_by_convention, or not_covered.
+
+A vector with no result is never counted as a success.
+
+For a failing number the tool recomputes the vector under a fixed list of other conventions and names those that give the received number.
+
+A convention is named only if it changes the answer by more than the tolerance.
+
+The command emit_inputs writes the inputs and settings, without the answers, for another tool to read, and it never replaces a file.
+
+The exit code, which is the number a program hands back when it ends, is 0 for success, 1 for a finding, 2 for a configuration or schema error, 3 for an input that cannot be read, and 4 for an internal fault.
+
+HOW THE EXPECTED VALUES ARE GUARDED
+
+Every time a vectors file is loaded, each expected value is recomputed by two routes, one from the definition and one through a mathematical identity, and the file is refused if either disagrees by more than one trillionth.
+
+For the distance, the second route is compared as squares, because a square root magnifies rounding near zero.
+
+The starter values were also calculated separately in Python with 50-digit decimal arithmetic, and all 22 were accepted by the program.
+
+WHAT WAS BUILT AND MEASURED
+
+The program is written in the Rust programming language under the Apache-2.0 licence.
+
+The default build passes 36 tests, and the build with all optional features passes 42 tests when local storage emulators are running.
+
+An emulator is a program that imitates a cloud service on the local computer.
+
+Reading and writing of Amazon and Azure addresses was tested against the emulators moto and Azurite.
+
+Reading of Google addresses was tested against fake-gcs-server, and writing to Google stores has not succeeded end to end on any emulator.
+
+No real cloud service was contacted.
+
+A check of 100 vectors of 1000 bins with every answer wrong took under 0.1 seconds in the release build.
+
+TWO LIBRARIES ON THE VECTORS
+
+The 20 histogram vectors were run through SciPy 1.18.1, called with its defaults on raw counts, and through the categorical drift functions of Evidently 0.7.23.
+
+For SciPy, 10 vectors passed, 6 differed by a convention the tool named, and 4 returned infinity because no smoothing was applied.
+
+For Evidently, 6 mismatches were conventions the tool named, and 4 were not named.
+
+All 4 unnamed mismatches are on vectors with an empty bin, where the code of that version replaces a zero share with 0.0001 without rescaling the shares, a setting that version 0.1.0 cannot state.
+
+These results describe how these two libraries compute, on these vectors and with these calls, and they do not say that either library is wrong.
+
+The script and its results are in the comparison folder of the repository.
+
+RELATED WORK
+
+The closest work found was the anofox-statistics-rs library, which checks its own drift functions against reference values taken from R and SciPy.
+
+The searches made for this tool found no free tool that publishes portable drift metric test vectors with every convention declared and checks another tool's results file against them.
+
+Those searches were limited, and the test folders inside existing drift libraries were not read, so such a file could exist unnoticed.
+
+WHAT THE TOOL DOES NOT DO
+
+It does not monitor live data, choose alert thresholds, rank conventions, or run the tools it checks.
+
+A passing report proves agreement only on the vectors that were run.
+
+It does not handle answers that are infinite, and a named difference changes only one setting at a time, apart from a distance in another base.
+
+It has not been tried by users outside this build.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

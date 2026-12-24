@@ -1,0 +1,71 @@
+Repository: drift-metric-conformance-suite - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+This document is the plan of how the tool will be shown.
+
+The commands below were run on one Linux machine, and the output line below is measured output.
+
+TERMS USED IN THIS DOCUMENT
+
+• A vector is one fixed test case with its inputs, settings, and expected answer.
+
+• Smoothing is a tiny number added so that empty bins do not break the arithmetic.
+
+THE STORY TO SHOW
+
+Two monitoring scripts look at the same data, one raises an alarm and the other stays quiet, and the demonstration shows in a few commands why.
+
+FIRST SCENE - LOOK AT THE VECTORS
+
+The command is: drift_metric_conformance_suite list_vectors --vectors conformance/vectors.json
+
+The viewer sees each vector's name, metric, and convention.
+
+SECOND SCENE - HAND THE SAME INPUTS TO ANOTHER TOOL
+
+The command is: drift_metric_conformance_suite emit_inputs --vectors conformance/vectors.json --directory inputs
+
+The script comparison/compare_libraries.py reads the shipped vectors, calls SciPy and Evidently, and saves their scores as CSV files. It does not read the emitted files.
+
+THIRD SCENE - CHECK THE ANSWERS
+
+The command is: drift_metric_conformance_suite check --vectors conformance/vectors.json --output comparison/scipy_1_18_1.csv --tolerance 0.000001
+
+One line of the output is:
+
+jensen_shannon_divergence_worked_example differs_by_convention expected 0.012078628390585653 received 0.10990281338794596 difference 0.0978241849973603 tolerance 0.000001 returns_distance_instead_of_divergence
+
+The viewer learns that the other number is not wrong arithmetic, and that it is the square root of the expected one.
+
+FOURTH SCENE - SHOW WHAT SMOOTHING DOES
+
+Two vectors use reference counts 50, 50, 0 and current counts 40, 40, 20.
+
+The vector that adds 0.5 to every count expects a population stability index of about 0.775.
+
+The vector that adds 0.000001 to every count expects about 3.407.
+
+The viewer sees that one tiny setting moves the same data far across a common alert threshold of 0.25.
+
+FIFTH SCENE - HONEST REFUSALS
+
+• A results file that leaves out a vector gives not_covered and exit code 1.
+
+• A vectors file with one altered expected value is refused with exit code 2.
+
+• A missing file gives exit code 3.
+
+WHAT THE DEMONSTRATION WILL AND WILL NOT PROVE
+
+It will show that named differences between conventions can be detected from results files alone.
+
+It will not show that any convention is best, that any tool is wrong on data outside the vectors, or that teams will adopt the suite.
+
+MEASURING AGAINST THE DEFINITION
+
+The Completion document reports each success measure of the Definition as met or not met: success_measure_hand_checkable, success_measure_real_tools_explained, and success_measure_identical_everywhere.
+
+DEMONSTRATION CHANGE LOG
+
+• Version 2, 2026-12-24: intended output replaced by measured output.

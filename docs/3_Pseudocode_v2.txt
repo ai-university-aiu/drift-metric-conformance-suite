@@ -1,0 +1,259 @@
+Repository: drift-metric-conformance-suite - Version 2 - 2026-12-24
+
+PSEUDOCODE
+
+This document gives the algorithm of every command of drift_metric_conformance_suite in English Readable Code (ERC), which is a formal notation that expresses logic as structured English sentences that can be mechanically translated into code.
+
+It is a stand-alone ERC specification, so it carries no Purpose clauses and no real programming-language code, and every function name begins with the name of the module that owns it.
+
+Where a called function returns an error, the calling function returns that same error to its own caller, and the sentences below do not repeat this.
+
+THE COMMAND DISPATCHER
+
+Define a function called command_line_run with parameter arguments that performs the following operations:
+
+Call the function command_line_parse_arguments with parameter arguments and store the result in settings.
+
+Call the function vector_file_load with parameter the vectors location in settings and store the result in suite.
+
+If the command name is equal to list_vectors, then perform the following actions:
+
+Call the function report_writer_write_vector_list with parameters suite and settings.
+
+Return exit code zero to the calling function.
+
+End the conditional block.
+
+If the command name is equal to emit_inputs, then perform the following actions:
+
+Call the function input_emitter_emit with parameters suite and the directory in settings.
+
+Return exit code zero to the calling function.
+
+End the conditional block.
+
+Call the function output_file_load with parameter the output location in settings and store the result in tool_results.
+
+Call the function comparison_check_suite with parameters suite, tool_results, and settings and store the result in conformance_report.
+
+Call the function report_writer_write_report with parameters conformance_report and settings.
+
+If the verdict of conformance_report is equal to conforms, then return exit code zero to the calling function.
+
+Return exit code one to the calling function.
+
+End the function definition.
+
+The program entry turns a returned configuration or schema error into exit code two, an unreadable input error into exit code three, and any unexpected failure into exit code four.
+
+LOADING AND VERIFYING THE VECTORS
+
+Define a function called vector_file_load with parameter location that performs the following operations:
+
+Call the function storage_adapter_read_text with parameter location and store the result in file_text.
+
+Parse file_text as JSON and store the result in document, and if it cannot be parsed, then return an unreadable input error to the calling function.
+
+If document holds a repeated key or does not match the vectors schema, then return a schema error that names the field to the calling function.
+
+Create a list variable called seen_names with initial value empty list.
+
+For each vector in the vectors of document, perform the following operations:
+
+If the vector_name of vector is in seen_names, then return a schema error to the calling function.
+
+Add the vector_name of vector to the end of seen_names.
+
+Call the function convention_validate with parameter vector.
+
+For each route in the list first_route and second_route, perform the following operations:
+
+Call the function reference_formula_compute with parameters vector, the convention of vector, the metric_name of vector, and route and store the result in computed_value.
+
+If computed_value is not finite, then return a schema error to the calling function.
+
+Set stated to the expected_value of vector.
+
+If route is equal to second_route and the metric_name of vector is equal to jensen_shannon_distance, then replace computed_value and stated with their squares, keeping the sign of stated.
+
+If the absolute difference of computed_value and stated is greater than one trillionth, then return a schema error that names vector to the calling function.
+
+End the loop.
+
+End the loop.
+
+Return the suite built from document to the calling function.
+
+End the function definition.
+
+THE REFERENCE FORMULAS
+
+Define a function called reference_formula_proportions with parameters vector and convention that performs the following operations:
+
+If the input_kind of vector is equal to samples, then call the function reference_formula_bin_samples with parameters vector and convention and store the two count lists in reference_counts and current_counts.
+
+Otherwise, set reference_counts and current_counts to the two count lists of vector.
+
+If the smoothing_method of convention is equal to add_to_every_count, then add smoothing_value to every item of both count lists.
+
+If either count list has a total of zero, then return a schema error to the calling function.
+
+Divide every count by the total of its own list and store the results in reference_shares and current_shares.
+
+If the smoothing_method of convention is equal to replace_zero_proportion, then perform the following actions:
+
+Replace every zero item of both share lists with smoothing_value.
+
+Divide every item by the new total of its own list.
+
+End the conditional block.
+
+Return reference_shares and current_shares to the calling function.
+
+End the function definition.
+
+Define a function called reference_formula_compute with parameters vector, convention, metric_name, and route that performs the following operations:
+
+Call the function reference_formula_proportions with parameters vector and convention and store the result in shares.
+
+If metric_name is equal to l_infinity_distance, then return the largest absolute difference between matching shares to the calling function.
+
+If metric_name is equal to population_stability_index, then return the result of the function reference_formula_stability_index to the calling function.
+
+If metric_name is equal to kullback_leibler_divergence, then return the result of the function reference_formula_relative_entropy, with the two share lists in the argument_order of convention, to the calling function.
+
+Call the function reference_formula_shannon_divergence with parameters shares, convention, and route and store the result in divergence.
+
+For every metric that uses a logarithm, divide the value by the logarithm of the base, and set a value between minus one trillionth and zero to zero.
+
+If metric_name is equal to jensen_shannon_distance, then return the square root of divergence to the calling function.
+
+Return divergence to the calling function.
+
+End the function definition.
+
+On first_route each sum is computed directly from its definition, and the Jensen-Shannon terms of a bin are formed from half the difference of its two shares, so that the large parts cancel inside the bin and nearly equal inputs stay accurate.
+
+On second_route the Jensen-Shannon divergence is the entropy of the average shares minus the average of the two entropies, the Kullback-Leibler divergence is the cross entropy minus the entropy, the population stability index is the sum of the two Kullback-Leibler divergences in opposite orders, and the L-infinity distance is the larger of the largest rise and the largest fall.
+
+Every sum adds its terms in bin order with compensated summation, which is a way of adding that carries the lost rounding forward.
+
+LOADING THE RESULTS FILE
+
+Define a function called output_file_load with parameter location that performs the following operations:
+
+Call the function storage_adapter_read_text with parameter location and store the result in file_text.
+
+If location ends with the text .json, then parse file_text as JSON and check it against the output schema.
+
+Else if location ends with the text .csv, then parse file_text as CSV and check that the columns vector_name and value exist and that every other column is a convention field.
+
+Otherwise, perform the following actions:
+
+Return a configuration error to the calling function.
+
+End the conditional block.
+
+If any vector_name appears twice, or any value is not a number, then return a schema error to the calling function.
+
+Return the list of results to the calling function.
+
+End the function definition.
+
+CHECKING THE SUITE
+
+Define a function called comparison_check_suite with parameters suite, tool_results, and settings that performs the following operations:
+
+Create a list variable called vector_results with initial value empty list.
+
+For each vector in suite, perform the following operations:
+
+Call the function comparison_choose_tolerance with parameters vector, suite, and settings and store the result in tolerance.
+
+Set received to the item of tool_results with the vector_name of vector, or to nothing if there is none.
+
+If received is nothing, then add a not_covered result to the end of vector_results and skip to the next iteration of the loop.
+
+If the value of received is not finite, then add a differs result with the reason not_a_finite_number to the end of vector_results and skip to the next iteration of the loop.
+
+If the absolute difference from expected_value is less than or equal to tolerance, then add a pass result to the end of vector_results and skip to the next iteration of the loop.
+
+Call the function named_difference_explain with parameters vector, received, and tolerance and store the result in explanations.
+
+If explanations is empty, then add a differs result to the end of vector_results.
+
+Otherwise, add a differs_by_convention result with explanations to the end of vector_results.
+
+End the loop.
+
+For each item in tool_results whose vector_name is not in suite, add a warning that names it.
+
+Sort vector_results by vector_name.
+
+Set verdict to conforms when every status is pass, and otherwise to does_not_conform.
+
+Return the conformance report built from these values to the calling function.
+
+End the function definition.
+
+NAMING THE DIFFERENCE
+
+Define a function called named_difference_explain with parameters vector, received, and tolerance that performs the following operations:
+
+Create a list variable called explanations with initial value empty list.
+
+If received declares a convention, then for each declared field that differs from the convention of vector, add the name of the field and both settings to the end of explanations.
+
+Call the function named_difference_list_candidates with parameter vector and store the result in candidates.
+
+For each candidate in candidates, perform the following operations:
+
+Call the function reference_formula_compute with parameters vector, the convention of candidate, the metric_name of candidate, and first_route and store the result in candidate_value.
+
+If candidate_value is finite, differs from the expected_value of vector by more than tolerance, and differs from the value of received by no more than tolerance, then add the difference_name of candidate to the end of explanations.
+
+End the loop.
+
+Return explanations to the calling function.
+
+End the function definition.
+
+WRITING THE INPUT FILES
+
+Define a function called input_emitter_emit with parameters suite and directory that performs the following operations:
+
+Create a list variable called planned_files with initial value empty list.
+
+For each vector in suite, add its reference file and its current file to the end of planned_files.
+
+Add the inputs manifest, holding names, metrics, conventions, and bin edges but no expected values, to the end of planned_files.
+
+For each planned file in planned_files, perform the following operations:
+
+If a file of that name exists in directory with different content, then return a configuration error to the calling function.
+
+End the loop.
+
+For each planned file in planned_files, call the function storage_adapter_write_text with parameters directory and the planned file.
+
+End the loop.
+
+Return success to the calling function.
+
+End the function definition.
+
+PLANNED TESTS
+
+• vector_file_load is tested with real formulas on good files and on one planted fault of each kind.
+
+• reference_formula_compute is tested on hand-derived values: identical inputs give zero, and fully separate inputs give a Jensen-Shannon divergence of one in base two.
+
+• comparison_check_suite is tested with values just inside and just outside the tolerance, and with a missing result.
+
+• command_line_run is tested with a fake storage_adapter for the unreadable input path.
+
+• input_emitter_emit is tested by running it twice and then altering one file.
+
+PSEUDOCODE CHANGE LOG
+
+• Version 2, 2026-12-24: the squared comparison for the distance, the rounding clamp, the handling of values that are not finite, and the rule that a candidate must change the answer.

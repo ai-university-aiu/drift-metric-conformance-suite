@@ -1,0 +1,225 @@
+Repository: drift-metric-conformance-suite - Version 2 - 2026-12-24
+
+SPECIFICATION
+
+This document is the Product Requirements Document of drift_metric_conformance_suite, and every requirement in it traces to a principle in the Definition document.
+
+Each requirement has a stable whole-word label, a priority on the MoSCoW scale (Must have, Should have, Could have, Won't have this time), and a check by which it can be judged.
+
+TERMS USED IN THIS DOCUMENT
+
+• JavaScript Object Notation (JSON) is a plain-text format for structured data.
+
+• Comma-separated values (CSV) is a plain-text table with one row per line.
+
+• A JSON schema is a machine-checkable description of what a JSON file must contain.
+
+• A histogram is a count of how many values fall into each bin.
+
+• A proportion is one bin's count divided by the total count.
+
+• An adapter is a thin piece of code that translates between the tool's own stable interface and one platform's services.
+
+• An exit code is the number a program hands back when it ends.
+
+SCOPE OF VERSION 0.1.0
+
+Version 0.1.0 is the release that this document scopes, and it contains every requirement marked Must have and the Should have requirements marked as included.
+
+THE DATA MODEL
+
+Every JSON document has a published JSON schema.
+
+• vectors_file holds schema_version, suite_name, suite_version, default_tolerance, and vectors.
+
+• test_vector holds vector_name, metric_name, input_kind, the two inputs, convention, expected_value, and an optional tolerance.
+
+◦ vector_name starts with a lowercase letter and contains only lowercase letters, digits, and underscores, and it is unique in the file.
+
+◦ metric_name is one of jensen_shannon_divergence, jensen_shannon_distance, kullback_leibler_divergence, population_stability_index, or l_infinity_distance.
+
+◦ input_kind is histogram_counts or samples.
+
+◦ For histogram_counts the inputs are category_names, reference_counts, and current_counts, all of the same length.
+
+◦ For samples the inputs are reference_samples and current_samples, each sorted from smallest to largest, and bin_edges, strictly increasing.
+
+• convention holds every setting that can change the answer.
+
+◦ logarithm_base is natural, two, or ten, and is stated as not_used for the L-infinity distance.
+
+◦ smoothing_method is none, add_to_every_count, or replace_zero_proportion.
+
+◦ smoothing_value is a number of zero or more, and it is zero exactly when smoothing_method is none.
+
+◦ argument_order is current_against_reference or reference_against_current, and it is required for the Kullback-Leibler divergence.
+
+◦ bin_edge_rule is lower_edge_included_last_bin_closed, and it is required for samples.
+
+• output_file is the file another tool, or its user, writes.
+
+◦ The JSON form holds schema_version, tool_name, tool_version, and results, where each result holds vector_name, value, and an optional declared_convention.
+
+◦ The CSV form has the columns vector_name and value, and optional columns named for the convention fields.
+
+• vector_result holds vector_name, metric_name, status, expected_value, received_value, difference, tolerance, and explanations.
+
+◦ A value that is infinity or not a number is written as the text Infinity, -Infinity, or NaN, and an absent value is null.
+
+◦ A results file in CSV states no tool name or version, so the report says not_stated for both.
+
+◦ status is one of pass, differs, differs_by_convention, or not_covered.
+
+• conformance_report holds schema_version, suite_name, suite_version, tool_name, tool_version, results sorted by vector_name, counts for each status, warnings, and verdict, which is conforms or does_not_conform.
+
+THE CALCULATION RULES
+
+• Smoothing method add_to_every_count adds smoothing_value to every count of both inputs and then turns each input into proportions.
+
+• Smoothing method replace_zero_proportion turns each input into proportions, replaces each zero proportion with smoothing_value, and then divides every proportion by the new total.
+
+• A term whose first proportion is zero counts as zero in the Kullback-Leibler and Jensen-Shannon sums.
+
+• The population stability index is the sum, over the bins, of (current minus reference) multiplied by the logarithm of (current divided by reference).
+
+• The L-infinity distance is the largest absolute difference between matching proportions.
+
+• A result between zero and minus one trillionth, which only rounding can produce, is set to zero before any square root, for every metric.
+
+• A vector whose true answer is infinite or undefined is refused in version 0.1.0.
+
+• For samples, each bin includes its lower edge and excludes its upper edge, except the last bin, which includes both, and a sample outside all bins is a schema error.
+
+THE COMMANDS
+
+The program is named drift_metric_conformance_suite.
+
+• drift_metric_conformance_suite list_vectors --vectors vectors.json
+
+◦ Prints the name, metric, and convention of every vector.
+
+• drift_metric_conformance_suite check --vectors vectors.json --output tool_output.csv --tolerance 0.000001
+
+◦ Compares a results file with the vectors and prints the conformance report.
+
+• drift_metric_conformance_suite emit_inputs --vectors vectors.json --directory inputs
+
+◦ Writes the inputs and conventions as plain files for another tool to read.
+
+• drift_metric_conformance_suite check --vectors vectors.json --output tool_output.json --format json
+
+◦ Prints the report as JSON instead of text.
+
+The option --format is text (the default) or json, and it chooses the form of what is printed.
+
+The form of the results file is chosen by its ending, .csv or .json.
+
+INPUT RULES ADDED IN VERSION 2
+
+• A JSON input must not hold null, and no JSON or CSV input may repeat a key or a column.
+
+• Text fields must not be empty and must hold no control characters, so that a file cannot forge report lines.
+
+• A vector_name is at most 128 characters, a count is from 0 to 1000000000000000, category names do not repeat, and a vectors file holds at least one vector.
+
+• The list_vectors output in JSON has its own published schema, vector_list.
+
+THE EXIT CODES
+
+• 0 means success: the command completed, and for check every vector passed.
+
+• 1 means a finding: at least one vector differs, differs by convention, or is not covered.
+
+• 2 means a configuration or schema error.
+
+• 3 means an input could not be read, including a file that is not valid UTF-8 text or cannot be parsed.
+
+• 4 means an internal error.
+
+FUNCTIONAL REQUIREMENTS
+
+• requirement_load_and_validate (Must have): the tool validates the vectors file against its schema and refuses an invalid one with exit code 2; check: each planted schema fault gives exit code 2 and a message naming the field.
+
+• requirement_verify_expected_values (Must have): on every load the tool recomputes each expected value by two different routes and refuses the file if either disagrees by more than one trillionth; For the Jensen-Shannon distance the second route is compared as squares (divergences), because a square root magnifies rounding near zero and would refuse correct vectors for nearly equal inputs; check: a file with one altered expected value is refused and a nearly equal distance vector is accepted.
+
+• requirement_stated_tolerance (Must have): the tolerance used for a vector is the --tolerance option if given, otherwise the vector's tolerance, otherwise default_tolerance; a missing, negative, or non-finite tolerance is exit code 2; check: a table of the cases.
+
+• requirement_compare (Must have): a vector passes when the absolute difference is less than or equal to the tolerance; check: values just inside and just outside.
+
+• requirement_not_covered (Must have): a vector with no result is not_covered; check: an empty results file gives every vector not_covered and exit code 1.
+
+• requirement_name_difference (Must have): for a failing vector the tool recomputes the answer under a fixed, ordered list of other conventions and names every one that matches; check: a result in base two against a natural base vector names the base.
+
+◦ A candidate is named only when it changes the answer by more than the tolerance, so that a setting with no effect is never offered as the explanation of a rounding difference.
+
+◦ The list covers the other logarithm bases, distance in place of divergence and the reverse, the reversed argument order, a distance in another base, and the smoothing values 0, 0.0000000001, 0.00000001, 0.000001, 0.0001, 0.001, 0.5, and 1 with each smoothing method.
+
+• requirement_declared_convention (Must have): when a result declares a convention that differs from the vector's and the value does not pass, the status is differs_by_convention and the differing fields are named; check: a planted declared difference.
+
+• requirement_bad_result_values (Must have): a value that is infinity or not a number is reported as differs with that reason, even when a convention is declared (in JSON such a value is the text NaN, Infinity, or -Infinity), text that is not a number is exit code 2, and a repeated vector_name is exit code 2; check: one case each.
+
+• requirement_unknown_results (Must have): a result whose vector_name is not in the vectors file gives a warning; check: a planted misspelling.
+
+• requirement_emit_inputs (Must have): emit_inputs writes, for each vector, a reference file, a current file, and one manifest of conventions and bin edges, with no expected values; check: the written files match the vectors.
+
+• requirement_safe_writing (Must have): emit_inputs writes only inside the named directory and refuses to replace an existing file that has different content; check: a second run succeeds and an altered file gives exit code 2.
+
+• requirement_starter_vectors (Must have): the repository ships a vectors file covering all five metrics, including identical inputs, fully separate inputs, an empty bin with smoothing, a samples vector, and a swapped argument order; check: the file passes its own verification.
+
+• requirement_platform_adapters (Should have, included): inputs can be read from gs, s3, and abfss addresses through optional adapters; check: emulator tests.
+
+◦ An emulator is a program that imitates a cloud service on the local computer.
+
+• requirement_more_metrics (Won't have this time): the Hellinger distance, the Wasserstein distance, and statistical test p-values.
+
+• requirement_client_libraries (Won't have this time): official libraries in Python, Java, JavaScript or TypeScript, Go, and C#.
+
+• requirement_run_other_tools (Won't have this time): calling other libraries directly.
+
+NON-FUNCTIONAL REQUIREMENTS
+
+• requirement_deterministic (Must have): identical inputs give byte-identical reports, with no time stamps.
+
+• requirement_offline (Must have): the default build makes no network call.
+
+• requirement_size_limits (Must have): a file larger than 10000000 bytes, or a vector with more than 100000 bins, is exit code 2.
+
+• requirement_speed (Should have, included): checking one hundred vectors of one thousand bins takes under one second on an ordinary laptop.
+
+• requirement_portability (Must have): the tool runs on open source platforms, Google Cloud Platform, Amazon Web Services, and Microsoft Azure, and a platform is listed as supported only after its tests pass there.
+
+• requirement_readable_code (Must have): the code follows The English Readable Code Commandment and uses whole-word snake_case names.
+
+• requirement_licence (Must have): the code is licensed under Apache-2.0 and starts at version 0.1.0.
+
+• requirement_stand_alone (Must have): no code is shared with any other tool of the family.
+
+ASSUMPTIONS AND DEPENDENCIES
+
+• The user can make the other tool write its scores to a CSV or JSON file.
+
+• The Rust crates chosen in the Architecture document stay available under licences compatible with Apache-2.0.
+
+OPEN QUESTIONS
+
+• question_admission: ANSWERED on 2026-12-24, the Owner admitted the tool and asked for it to be built.
+
+• question_partial_coverage: should a tool that implements only one metric be able to ask to be judged on that metric alone, instead of receiving exit code 1; owner D. R. Dison; needed by 2027-01-31.
+
+• question_declared_conventions_exit: should a difference that is fully explained by a declared convention keep exit code 1, as written here, or become 0; owner D. R. Dison; needed by 2027-01-31.
+
+REFLECTION
+
+The named difference search uses a short fixed list because an open search could always find some smoothing value that explains any wrong number.
+
+A shorter list explains fewer mismatches, and that is accepted so that each explanation can be trusted.
+
+DEFAULTS TAKEN IN VERSION 0.1.0
+
+• question_partial_coverage stays open, and the written behaviour applies: a tool that leaves vectors unanswered receives exit code 1.
+
+• question_declared_conventions_exit stays open, and the written behaviour applies: a declared difference keeps exit code 1.
+
+SPECIFICATION CHANGE LOG
+
+• Version 2, 2026-12-24: changes found while coding, marked above, and the defaults taken for the open questions.

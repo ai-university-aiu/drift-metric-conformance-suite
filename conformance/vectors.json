@@ -1,0 +1,614 @@
+{
+  "schema_version": "1",
+  "suite_name": "drift_metric_starter_vectors",
+  "suite_version": "0.1.0",
+  "default_tolerance": 1e-06,
+  "vectors": [
+    {
+      "vector_name": "jensen_shannon_divergence_identical",
+      "metric_name": "jensen_shannon_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        10,
+        20,
+        30
+      ],
+      "current_counts": [
+        10,
+        20,
+        30
+      ],
+      "convention": {
+        "logarithm_base": "two",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.0
+    },
+    {
+      "vector_name": "jensen_shannon_distance_identical",
+      "metric_name": "jensen_shannon_distance",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        10,
+        20,
+        30
+      ],
+      "current_counts": [
+        10,
+        20,
+        30
+      ],
+      "convention": {
+        "logarithm_base": "two",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.0
+    },
+    {
+      "vector_name": "kullback_leibler_divergence_identical",
+      "metric_name": "kullback_leibler_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        10,
+        20,
+        30
+      ],
+      "current_counts": [
+        10,
+        20,
+        30
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0,
+        "argument_order": "current_against_reference"
+      },
+      "expected_value": 0.0
+    },
+    {
+      "vector_name": "population_stability_index_identical",
+      "metric_name": "population_stability_index",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        10,
+        20,
+        30
+      ],
+      "current_counts": [
+        10,
+        20,
+        30
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.0
+    },
+    {
+      "vector_name": "l_infinity_distance_identical",
+      "metric_name": "l_infinity_distance",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        10,
+        20,
+        30
+      ],
+      "current_counts": [
+        10,
+        20,
+        30
+      ],
+      "convention": {
+        "logarithm_base": "not_used",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.0
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_fully_separate_base_two",
+      "metric_name": "jensen_shannon_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2"
+      ],
+      "reference_counts": [
+        10,
+        0
+      ],
+      "current_counts": [
+        0,
+        10
+      ],
+      "convention": {
+        "logarithm_base": "two",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 1.0
+    },
+    {
+      "vector_name": "jensen_shannon_distance_fully_separate_base_two",
+      "metric_name": "jensen_shannon_distance",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2"
+      ],
+      "reference_counts": [
+        10,
+        0
+      ],
+      "current_counts": [
+        0,
+        10
+      ],
+      "convention": {
+        "logarithm_base": "two",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 1.0
+    },
+    {
+      "vector_name": "l_infinity_distance_fully_separate",
+      "metric_name": "l_infinity_distance",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2"
+      ],
+      "reference_counts": [
+        10,
+        0
+      ],
+      "current_counts": [
+        0,
+        10
+      ],
+      "convention": {
+        "logarithm_base": "not_used",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 1.0
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_fully_separate_natural",
+      "metric_name": "jensen_shannon_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2"
+      ],
+      "reference_counts": [
+        10,
+        0
+      ],
+      "current_counts": [
+        0,
+        10
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.6931471805599453
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_worked_example",
+      "metric_name": "jensen_shannon_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3",
+        "bin_4"
+      ],
+      "reference_counts": [
+        10,
+        30,
+        40,
+        20
+      ],
+      "current_counts": [
+        20,
+        30,
+        30,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.012078628390585653
+    },
+    {
+      "vector_name": "jensen_shannon_distance_worked_example",
+      "metric_name": "jensen_shannon_distance",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3",
+        "bin_4"
+      ],
+      "reference_counts": [
+        10,
+        30,
+        40,
+        20
+      ],
+      "current_counts": [
+        20,
+        30,
+        30,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.10990281338794586
+    },
+    {
+      "vector_name": "kullback_leibler_divergence_worked_example",
+      "metric_name": "kullback_leibler_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3",
+        "bin_4"
+      ],
+      "reference_counts": [
+        10,
+        30,
+        40,
+        20
+      ],
+      "current_counts": [
+        20,
+        30,
+        30,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0,
+        "argument_order": "current_against_reference"
+      },
+      "expected_value": 0.05232481437645478
+    },
+    {
+      "vector_name": "kullback_leibler_divergence_worked_example_swapped_order",
+      "metric_name": "kullback_leibler_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3",
+        "bin_4"
+      ],
+      "reference_counts": [
+        10,
+        30,
+        40,
+        20
+      ],
+      "current_counts": [
+        20,
+        30,
+        30,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0,
+        "argument_order": "reference_against_current"
+      },
+      "expected_value": 0.04575811092471784
+    },
+    {
+      "vector_name": "population_stability_index_worked_example",
+      "metric_name": "population_stability_index",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3",
+        "bin_4"
+      ],
+      "reference_counts": [
+        10,
+        30,
+        40,
+        20
+      ],
+      "current_counts": [
+        20,
+        30,
+        30,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.09808292530117263
+    },
+    {
+      "vector_name": "l_infinity_distance_worked_example",
+      "metric_name": "l_infinity_distance",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3",
+        "bin_4"
+      ],
+      "reference_counts": [
+        10,
+        30,
+        40,
+        20
+      ],
+      "current_counts": [
+        20,
+        30,
+        30,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "not_used",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.1
+    },
+    {
+      "vector_name": "population_stability_index_empty_bin_add_one_half",
+      "metric_name": "population_stability_index",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        50,
+        50,
+        0
+      ],
+      "current_counts": [
+        40,
+        40,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "add_to_every_count",
+        "smoothing_value": 0.5
+      },
+      "expected_value": 0.7752203800735229
+    },
+    {
+      "vector_name": "population_stability_index_empty_bin_add_one_millionth",
+      "metric_name": "population_stability_index",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        50,
+        50,
+        0
+      ],
+      "current_counts": [
+        40,
+        40,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "add_to_every_count",
+        "smoothing_value": 1e-06
+      },
+      "expected_value": 3.406877183360179
+    },
+    {
+      "vector_name": "population_stability_index_empty_bin_replace_one_ten_thousandth",
+      "metric_name": "population_stability_index",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        50,
+        50,
+        0
+      ],
+      "current_counts": [
+        40,
+        40,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "replace_zero_proportion",
+        "smoothing_value": 0.0001
+      },
+      "expected_value": 1.5640268758028097
+    },
+    {
+      "vector_name": "kullback_leibler_divergence_empty_bin_add_one_half",
+      "metric_name": "kullback_leibler_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        50,
+        50,
+        0
+      ],
+      "current_counts": [
+        40,
+        40,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "add_to_every_count",
+        "smoothing_value": 0.5,
+        "argument_order": "current_against_reference"
+      },
+      "expected_value": 0.5739295274065402
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_empty_bin_base_ten",
+      "metric_name": "jensen_shannon_divergence",
+      "input_kind": "histogram_counts",
+      "category_names": [
+        "bin_1",
+        "bin_2",
+        "bin_3"
+      ],
+      "reference_counts": [
+        50,
+        50,
+        0
+      ],
+      "current_counts": [
+        40,
+        40,
+        20
+      ],
+      "convention": {
+        "logarithm_base": "ten",
+        "smoothing_method": "none",
+        "smoothing_value": 0
+      },
+      "expected_value": 0.03252073586778317
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_samples",
+      "metric_name": "jensen_shannon_divergence",
+      "input_kind": "samples",
+      "reference_samples": [
+        0,
+        0.5,
+        1,
+        1.5,
+        1.5,
+        2,
+        2.5,
+        3
+      ],
+      "current_samples": [
+        0.5,
+        1,
+        2,
+        2,
+        2.5,
+        2.5,
+        3,
+        3
+      ],
+      "bin_edges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "convention": {
+        "logarithm_base": "two",
+        "smoothing_method": "none",
+        "smoothing_value": 0,
+        "bin_edge_rule": "lower_edge_included_last_bin_closed"
+      },
+      "expected_value": 0.10845859334434965
+    },
+    {
+      "vector_name": "population_stability_index_samples",
+      "metric_name": "population_stability_index",
+      "input_kind": "samples",
+      "reference_samples": [
+        0,
+        0.5,
+        1,
+        1.5,
+        1.5,
+        2,
+        2.5,
+        3
+      ],
+      "current_samples": [
+        0.5,
+        1,
+        2,
+        2,
+        2.5,
+        2.5,
+        3,
+        3
+      ],
+      "bin_edges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "convention": {
+        "logarithm_base": "natural",
+        "smoothing_method": "none",
+        "smoothing_value": 0,
+        "bin_edge_rule": "lower_edge_included_last_bin_closed"
+      },
+      "expected_value": 0.6212266624470001
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+Repository: drift-metric-conformance-suite - Version 2 - 2026-12-24
+
+COMPLETION
+
+This document reports the honest status of drift_metric_conformance_suite, version 0.1.0.
+
+TERMS USED IN THIS DOCUMENT
+
+• NOT TESTED means that no test of the item has been run.
+
+• An emulator is a program that imitates a cloud service on the local computer.
+
+• A compatibility matrix is a table that states, for each platform and feature, whether it has been tested there.
+
+WHAT IS BUILT
+
+• The commands list_vectors, check, and emit_inputs.
+
+• 22 starter vectors covering all five metrics, whose expected values were calculated separately in Python with 50-digit decimal arithmetic.
+
+• Five JSON schemas, example results files, and recorded reports.
+
+• Optional adapters for gs, s3, and abfss addresses.
+
+• A comparison script for SciPy and Evidently with its recorded results.
+
+• The README and the scientific paper.
+
+MEASURED ON ONE LINUX MACHINE
+
+• cargo test, default features: 36 tests, all pass.
+
+• cargo test --all-features with EMULATOR_TESTS=1: 42 tests, all pass. Without that variable the 4 emulator tests only print a skip note.
+
+• cargo clippy --all-targets --all-features: 0 warnings.
+
+• A comment checker written for this build found 0 lines of Rust in src and tests without an English Readable Code comment and a Purpose clause directly above. It does not judge the wording of the comments, and it is not part of the repository.
+
+• No file in src or tests is longer than 500 lines and no function is longer than 50 code lines, by the same checker.
+
+• Speed, release build: a check of 100 vectors of 1000 bins, with every result wrong so that the difference search runs, took under 0.1 seconds.
+
+COMPATIBILITY MATRIX
+
+• Open source platforms: tested on Linux only. macOS and Windows are NOT TESTED.
+
+• Google Cloud Platform: reading tested against the emulator fake-gcs-server. Writing is only partly tested: the bytes of one upload arrived in the emulator storage-testbench, but that emulator lacks headers the client needs, so the adapter reports an error there, and emit_inputs has never succeeded against any Google store or emulator. Real Google Cloud is NOT TESTED.
+
+• Amazon Web Services: reading and writing tested against the emulator moto. Real Amazon is NOT TESTED.
+
+• Microsoft Azure: reading and writing tested against the emulator Azurite, through its blob endpoint only. Real Azure is NOT TESTED.
+
+No cloud platform may be listed as supported yet.
+
+SUCCESS MEASURES OF THE DEFINITION
+
+• success_measure_hand_checkable: met, every metric has a vector for identical inputs with the expected value zero.
+
+• success_measure_real_tools_explained: NOT fully met, see the Refinement document.
+
+• success_measure_identical_everywhere: NOT MET as stated, because only one Linux machine was used and no real cloud.
+
+NOT DONE AND NOT KNOWN
+
+• No release and no tag was made, and the paper was not submitted anywhere.
+
+• Official libraries in other languages are not built.
+
+• Test vectors for infinite answers are not supported.
+
+• The smoothing convention of replacing zeros without rescaling is not expressible, which leaves 4 Evidently mismatches unnamed.
+
+• A named difference changes one setting at a time, apart from the listed distance in another base.
+
+• A second emit_inputs into a directory holding a different suite is refused only for files whose content differs, and nothing deletes old files.
+
+• The internal test folders of existing drift libraries have not been read, and prior art must be searched again before a first release.
+
+• question_partial_coverage and question_declared_conventions_exit of the Specification are not yet answered.

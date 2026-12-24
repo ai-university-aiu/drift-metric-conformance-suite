@@ -1,0 +1,95 @@
+{
+  "schema_version": "1",
+  "tool_name": "example_exact_tool",
+  "tool_version": "1.0.0",
+  "results": [
+    {
+      "vector_name": "jensen_shannon_divergence_identical",
+      "value": 0.0
+    },
+    {
+      "vector_name": "jensen_shannon_distance_identical",
+      "value": 0.0
+    },
+    {
+      "vector_name": "kullback_leibler_divergence_identical",
+      "value": 0.0
+    },
+    {
+      "vector_name": "population_stability_index_identical",
+      "value": 0.0
+    },
+    {
+      "vector_name": "l_infinity_distance_identical",
+      "value": 0.0
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_fully_separate_base_two",
+      "value": 1.0
+    },
+    {
+      "vector_name": "jensen_shannon_distance_fully_separate_base_two",
+      "value": 1.0
+    },
+    {
+      "vector_name": "l_infinity_distance_fully_separate",
+      "value": 1.0
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_fully_separate_natural",
+      "value": 0.6931471805599453
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_worked_example",
+      "value": 0.012078628390585653
+    },
+    {
+      "vector_name": "jensen_shannon_distance_worked_example",
+      "value": 0.10990281338794586
+    },
+    {
+      "vector_name": "kullback_leibler_divergence_worked_example",
+      "value": 0.05232481437645478
+    },
+    {
+      "vector_name": "kullback_leibler_divergence_worked_example_swapped_order",
+      "value": 0.04575811092471784
+    },
+    {
+      "vector_name": "population_stability_index_worked_example",
+      "value": 0.09808292530117263
+    },
+    {
+      "vector_name": "l_infinity_distance_worked_example",
+      "value": 0.1
+    },
+    {
+      "vector_name": "population_stability_index_empty_bin_add_one_half",
+      "value": 0.7752203800735229
+    },
+    {
+      "vector_name": "population_stability_index_empty_bin_add_one_millionth",
+      "value": 3.406877183360179
+    },
+    {
+      "vector_name": "population_stability_index_empty_bin_replace_one_ten_thousandth",
+      "value": 1.5640268758028097
+    },
+    {
+      "vector_name": "kullback_leibler_divergence_empty_bin_add_one_half",
+      "value": 0.5739295274065402
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_empty_bin_base_ten",
+      "value": 0.03252073586778317
+    },
+    {
+      "vector_name": "jensen_shannon_divergence_samples",
+      "value": 0.10845859334434965
+    },
+    {
+      "vector_name": "population_stability_index_samples",
+      "value": 0.6212266624470001
+    }
+  ]
+}

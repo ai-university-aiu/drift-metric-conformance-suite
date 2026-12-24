@@ -1,0 +1,215 @@
+Repository: drift-metric-conformance-suite - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of drift_metric_conformance_suite, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+A phase is one stage of that method, and each phase produces one written document.
+
+This tool is proposed, and it is not on the roster of the family until the Owner admits it under The No-Reinvention Commandment.
+
+THE ESSENCE IN ONE SENTENCE
+
+drift_metric_conformance_suite publishes fixed test inputs with exact expected values for drift metrics, and checks the numbers any other tool produced against them, so that teams know what a drift score from that tool actually means.
+
+Drift means that live data has changed compared with the data a model was trained on.
+
+A drift metric is a number that scores how different two sets of values are.
+
+A conformance suite is a fixed set of test cases with exact right answers, used to check that an implementation follows its definition.
+
+A test vector is one such case: the inputs, the settings, and the expected answer.
+
+WHAT IT IS
+
+• A small, deterministic command-line program and library, written once in the Rust programming language.
+
+◦ Deterministic means that the same input always gives the same output.
+
+• A published vectors file, in which every test vector states its inputs, every setting that changes the answer, the expected value, and the allowed tolerance.
+
+◦ A tolerance is the largest difference from the expected value that still counts as agreement.
+
+• A runner that reads another tool's results file and reports pass or fail for each vector.
+
+• A reference implementation of each formula, used to check that the expected values in the vectors file are right.
+
+The five metrics of version 0.1.0 are these.
+
+• The Jensen-Shannon divergence, which compares each set of values with the average of the two.
+
+• The Jensen-Shannon distance, which is the square root of that divergence.
+
+• The Kullback-Leibler divergence, which measures how surprising one set of values is to someone expecting the other, and which gives a different answer when the two sets are swapped.
+
+• The population stability index, a two-way score widely used in credit risk work.
+
+• The L-infinity distance, which is the largest change in the share of any single category.
+
+WHAT IT IS NOT
+
+• It is not a drift monitor, and it never watches live data.
+
+• It does not say which convention is best.
+
+◦ A convention is a chosen way of computing a metric, such as which logarithm base to use.
+
+• It does not choose alert thresholds.
+
+◦ A threshold is the score above which a tool raises an alarm.
+
+• It does not install, import, or run the tools it checks, and it only reads the files they wrote.
+
+• It is not a certification body, and a passing report proves agreement only on the vectors that were run.
+
+• It is not a machine learning model, and it uses no learned or hidden weights.
+
+• It is not tied to any cloud, and it requires no account with any vendor.
+
+GUIDING PRINCIPLES
+
+• principle_every_setting_declared - no expected value is published without every setting that could change it.
+
+• principle_same_input_same_answer - the same files produce the same report on every machine and platform.
+
+• principle_never_count_silence_as_success - a vector with no result is reported as not covered and never as a pass.
+
+• principle_name_the_difference - where a mismatch is explained by another convention, the report names that convention.
+
+• principle_explain_every_verdict - every verdict shows the expected value, the received value, the tolerance, and the reason.
+
+• principle_no_favoured_convention - the suite describes conventions and never ranks them.
+
+• principle_stand_alone - the tool depends on no other tool of its family and shares no code with any of them.
+
+WHO IT IS FOR AND THE PROBLEM IT SOLVES
+
+The audience is machine learning engineers who choose alert thresholds, on-call responders who compare numbers across tools, and authors of drift libraries who want to show what their functions compute.
+
+The same named metric can be computed in different ways.
+
+The answer depends on how values are grouped into bins (histogram buckets), on the logarithm base, on smoothing (a tiny number added so that empty bins do not break the arithmetic), and on whether a divergence or its square root is returned.
+
+A worked example shows the size of the problem.
+
+The reference data has counts 50, 50, and 0 in three bins, and the current data has counts 40, 40, and 20.
+
+With 0.5 added to every count, the population stability index is about 0.775.
+
+With 0.000001 added to every count, the population stability index of the same data is about 3.407.
+
+Both numbers were computed on 2026-12-24 with a short throw-away Python calculation, not with this tool, which does not exist yet.
+
+SUCCESS MEASURES
+
+• success_measure_hand_checkable - every metric has at least one vector whose expected value a reader can derive by hand, such as zero for identical inputs.
+
+• success_measure_real_tools_explained - for at least two existing free libraries, every mismatch on the shipped vectors is either a named convention difference or a confirmed defect.
+
+• success_measure_identical_everywhere - the same files produce byte-identical reports on an ordinary computer, Google Cloud Platform, Amazon Web Services, and Microsoft Azure.
+
+BOLD DEFINING DECISIONS
+
+• Decision: check results files and never call other libraries.
+
+◦ Rejected alternative: plug-ins that import each library, because they would break with every new release and tie the tool to one programming language.
+
+• Decision: state every convention inside each vector.
+
+◦ Rejected alternative: one official convention for the whole suite, because a tool with a legitimate other convention would then only be told that it is wrong.
+
+• Decision: recompute every expected value with the tool's own reference formulas each time the vectors file is loaded.
+
+◦ Rejected alternative: trust the numbers typed into the file, because a silent typing error would then accuse correct tools.
+
+• Decision: write one core in Rust.
+
+◦ Rejected alternative: a Python package, because The Language Reach Commandment sets Rust as the core language.
+
+CONCEPTUAL OWNER
+
+The conceptual owner is the Owner of the family, D. R. Dison, as named in the constitution of the primitives.
+
+DEFINITION REFLECTION
+
+This concept was chosen over a neighbouring one, a drift monitoring library with clearly documented settings, because several free libraries already compute drift and one more would not tell anyone what the others mean.
+
+The bet is that a team or a library author will take the trouble to write a results file in order to learn which convention a tool follows.
+
+The concept would be proved wrong if nobody runs the vectors, or if real tools differ in ways that the named conventions cannot describe.
+
+This is a wicked problem, meaning one that cannot be fully understood until solving it begins, mainly because the list of conventions found in real tools is not yet known.
+
+PRIOR-ART RECORD
+
+Prior art means work that already exists.
+
+This recheck was made on 2026-12-24, as The No-Reinvention Commandment requires when a tool's documents are written.
+
+The earlier proposal record had reported that nothing was found, at medium-high confidence, with medium confidence that people need the tool.
+
+Searches run in this recheck:
+
+• drift metric conformance test vectors Jensen-Shannon PSI reference values across libraries
+
+• same data different drift score Evidently NannyML alibi Jensen-Shannon inconsistent implementations tool to verify
+
+• population stability index known-answer test suite open source standard for monitoring metric implementations github
+
+• golden dataset compatibility kit statistical divergence implementations certify KL divergence distance correctness checker
+
+• cross-language conformance test suite drift statistics PSI Jensen-Shannon test vectors JSON expected values runner any library
+
+• NIST StRD style certified reference datasets for data drift metrics verification of monitoring tools 2026
+
+◦ NIST is the United States National Institute of Standards and Technology, and StRD is its collection of Statistical Reference Datasets.
+
+• frouros OR evidently OR whylogs drift distance results do not match scipy github issue bins smoothing discrepancy
+
+Pages opened and read:
+
+• https://github.com/sipemu/anofox-statistics-rs/issues/37 - an issue dated October 2026 asking for a Jensen-Shannon distance with expected values taken from R and SciPy.
+
+• https://github.com/sipemu/anofox-statistics-rs/pull/41 - merged on 2026-10-28, adding drift functions checked against reference values generated in R and SciPy.
+
+• https://github.com/sipemu/anofox-statistics-rs - a Rust statistics library under the MIT licence, with one repository owner and no release listed on the page.
+
+• https://docs.evidentlyai.com/metrics/explainer_drift - Evidently's explanation page, which states a default threshold of 0.1 but gives no binning, logarithm base, smoothing, or test vectors.
+
+• https://nannyml.readthedocs.io/en/stable/how_it_works/univariate_drift_comparison.html - NannyML's comparison page, which gives no binning rules or test vectors.
+
+• https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html - SciPy's function returns the distance, not the divergence.
+
+• https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html - SciPy's entropy uses the natural logarithm by default and rescales inputs that do not add to one.
+
+Pages that failed to load: the Python Package Index pages for psiwatch and for evidently.
+
+Claims that rest only on search result summaries, and are therefore UNVERIFIED, include the existence of a similar issue in the DataZooDE repository and the binning rule of Evidently.
+
+The version numbers, release dates, and licences of Evidently, NannyML, Frouros, Alibi Detect, River, and TensorFlow Data Validation are recorded in the proposals document and were not read again in this recheck.
+
+The test folders inside those libraries were not read, so a hidden test file cannot be ruled out.
+
+WHAT WAS FOUND
+
+The closest work is anofox-statistics-rs, which keeps reference values for its own drift functions and checks them against R, SciPy, and a second R package.
+
+Those values test that one library.
+
+They are not presented as a portable file with every convention declared, and no runner for another tool's output was found.
+
+VERDICT: PARTIAL
+
+The verdict is changed from nothing found to PARTIAL, because project-specific reference values do exist.
+
+The gap in one exact sentence: no free tool was found that publishes portable drift metric test vectors with every convention declared and checks another tool's results file against them.
+
+The proposed tool is limited to that gap.
+
+The No-Reinvention Commandment asks the Owner to choose between building this small remaining piece and offering it to an existing project.
+
+The recommendation is to build it as a small stand-alone tool, because a file meant to judge several libraries is more credible when it does not belong to one of them.
+
+DEFINITION CHANGE LOG
+
+• Version 1, 2026-12-24: this is the first version of the Definition, with no earlier version to compare.

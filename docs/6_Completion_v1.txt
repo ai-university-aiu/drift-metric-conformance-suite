@@ -1,0 +1,67 @@
+Repository: drift-metric-conformance-suite - Version 1 - 2026-12-24
+
+COMPLETION
+
+This document reports the honest status of drift_metric_conformance_suite, planned version 0.1.0.
+
+TERMS USED IN THIS DOCUMENT
+
+• NOT BUILT means that the item is planned and is absent.
+
+• NOT TESTED means that no test of the item has been run.
+
+• A compatibility matrix is a table that states, for each platform and feature, whether it has been tested there.
+
+WHAT EXISTS TODAY
+
+Nothing is built yet.
+
+The seven DSPARCD documents are the only work that exists.
+
+There is no Rust code, no vectors file, no schema, no test, no repository, no release, and no paper.
+
+The numbers quoted in these documents were computed with a short throw-away Python calculation, and they are not output of this tool.
+
+STATUS OF THE PARTS
+
+• The command list_vectors: NOT BUILT.
+
+• The command check: NOT BUILT.
+
+• The command emit_inputs: NOT BUILT.
+
+• The starter vectors file and the schemas: NOT BUILT.
+
+• The platform adapters: NOT BUILT.
+
+COMPATIBILITY MATRIX
+
+• Open source platforms: NOT TESTED.
+
+• Google Cloud Platform: NOT TESTED.
+
+• Amazon Web Services: NOT TESTED.
+
+• Microsoft Azure: NOT TESTED.
+
+No platform may be listed as supported yet.
+
+WHAT MUST HAPPEN BEFORE VERSION 0.1.0 IS COMPLETE
+
+• The Owner admits the tool to the roster and records it in the change log of the constitution.
+
+• The code is built and its tests pass.
+
+• The user guide and the README are written, with the Founder line that The Founder's-Name-And-Link Commandment requires.
+
+• The licence file for Apache-2.0 is added.
+
+• The scientific paper is written, as The Scientific Paper Commandment requires.
+
+• Prior art is searched again.
+
+NOT FIXED AND NOT KNOWN
+
+• The three open questions in the Specification are not yet answered.
+
+• The internal test folders of existing drift libraries have not been read.

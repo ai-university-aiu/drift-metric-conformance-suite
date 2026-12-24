@@ -1,0 +1,285 @@
+{
+  "counts": {
+    "differs": 1,
+    "differs_by_convention": 4,
+    "not_covered": 1,
+    "pass": 16
+  },
+  "results": [
+    {
+      "difference": 0.0,
+      "expected_value": 1.0,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "jensen_shannon_distance",
+      "received_value": 1.0,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_distance_fully_separate_base_two"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.0,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "jensen_shannon_distance",
+      "received_value": 0.0,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_distance_identical"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.10990281338794586,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "jensen_shannon_distance",
+      "received_value": 0.10990281338794586,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_distance_worked_example"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.03252073586778317,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "jensen_shannon_divergence",
+      "received_value": 0.03252073586778317,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_divergence_empty_bin_base_ten"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 1.0,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "jensen_shannon_divergence",
+      "received_value": 1.0,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_divergence_fully_separate_base_two"
+    },
+    {
+      "difference": 0.3068528194400547,
+      "expected_value": 0.6931471805599453,
+      "explanations": [
+        "logarithm_base_two",
+        "returns_distance_instead_of_divergence_with_logarithm_base_two"
+      ],
+      "metric_name": "jensen_shannon_divergence",
+      "received_value": 1.0,
+      "status": "differs_by_convention",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_divergence_fully_separate_natural"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.0,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "jensen_shannon_divergence",
+      "received_value": 0.0,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_divergence_identical"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.10845859334434965,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "jensen_shannon_divergence",
+      "received_value": 0.10845859334434965,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_divergence_samples"
+    },
+    {
+      "difference": 0.09782418499736022,
+      "expected_value": 0.012078628390585653,
+      "explanations": [
+        "returns_distance_instead_of_divergence"
+      ],
+      "metric_name": "jensen_shannon_divergence",
+      "received_value": 0.10990281338794587,
+      "status": "differs_by_convention",
+      "tolerance": 1e-6,
+      "vector_name": "jensen_shannon_divergence_worked_example"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.5739295274065402,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "kullback_leibler_divergence",
+      "received_value": 0.5739295274065402,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "kullback_leibler_divergence_empty_bin_add_one_half"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.0,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "kullback_leibler_divergence",
+      "received_value": 0.0,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "kullback_leibler_divergence_identical"
+    },
+    {
+      "difference": 0.00656670345173694,
+      "expected_value": 0.05232481437645478,
+      "explanations": [
+        "reversed_argument_order"
+      ],
+      "metric_name": "kullback_leibler_divergence",
+      "received_value": 0.04575811092471784,
+      "status": "differs_by_convention",
+      "tolerance": 1e-6,
+      "vector_name": "kullback_leibler_divergence_worked_example"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.04575811092471784,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "kullback_leibler_divergence",
+      "received_value": 0.04575811092471784,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "kullback_leibler_divergence_worked_example_swapped_order"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 1.0,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "l_infinity_distance",
+      "received_value": 1.0,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "l_infinity_distance_fully_separate"
+    },
+    {
+      "difference": null,
+      "expected_value": 0.0,
+      "explanations": [
+        "no_result_for_this_vector"
+      ],
+      "metric_name": "l_infinity_distance",
+      "received_value": null,
+      "status": "not_covered",
+      "tolerance": 1e-6,
+      "vector_name": "l_infinity_distance_identical"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.1,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "l_infinity_distance",
+      "received_value": 0.1,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "l_infinity_distance_worked_example"
+    },
+    {
+      "difference": 2.6316568032866563,
+      "expected_value": 0.7752203800735229,
+      "explanations": [
+        "smoothing_add_to_every_count_0.000001",
+        "smoothing_replace_zero_proportion_0.00000001"
+      ],
+      "metric_name": "population_stability_index",
+      "received_value": 3.406877183360179,
+      "status": "differs_by_convention",
+      "tolerance": 1e-6,
+      "vector_name": "population_stability_index_empty_bin_add_one_half"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 3.406877183360179,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "population_stability_index",
+      "received_value": 3.406877183360179,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "population_stability_index_empty_bin_add_one_millionth"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 1.5640268758028097,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "population_stability_index",
+      "received_value": 1.5640268758028097,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "population_stability_index_empty_bin_replace_one_ten_thousandth"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.0,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "population_stability_index",
+      "received_value": 0.0,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "population_stability_index_identical"
+    },
+    {
+      "difference": 0.0,
+      "expected_value": 0.6212266624470001,
+      "explanations": [
+        "within_tolerance"
+      ],
+      "metric_name": "population_stability_index",
+      "received_value": 0.6212266624470001,
+      "status": "pass",
+      "tolerance": 1e-6,
+      "vector_name": "population_stability_index_samples"
+    },
+    {
+      "difference": 0.40191707469882737,
+      "expected_value": 0.09808292530117263,
+      "explanations": [
+        "no_known_convention_matches"
+      ],
+      "metric_name": "population_stability_index",
+      "received_value": 0.5,
+      "status": "differs",
+      "tolerance": 1e-6,
+      "vector_name": "population_stability_index_worked_example"
+    }
+  ],
+  "schema_version": "1",
+  "suite_name": "drift_metric_starter_vectors",
+  "suite_version": "0.1.0",
+  "tool_name": "not_stated",
+  "tool_version": "not_stated",
+  "verdict": "does_not_conform",
+  "warnings": [
+    "the result \"jensen_shannon_divergense_typo\" matches no vector"
+  ]
+}

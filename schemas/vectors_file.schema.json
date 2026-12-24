@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vectors_file",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "suite_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "suite_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "default_tolerance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "vectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "vector_name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,127}$"
+              },
+              "metric_name": {
+                "enum": [
+                  "jensen_shannon_divergence",
+                  "jensen_shannon_distance",
+                  "kullback_leibler_divergence",
+                  "population_stability_index",
+                  "l_infinity_distance"
+                ]
+              },
+              "convention": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "logarithm_base": {
+                    "enum": [
+                      "natural",
+                      "two",
+                      "ten",
+                      "not_used"
+                    ]
+                  },
+                  "smoothing_method": {
+                    "enum": [
+                      "none",
+                      "add_to_every_count",
+                      "replace_zero_proportion"
+                    ]
+                  },
+                  "smoothing_value": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "argument_order": {
+                    "enum": [
+                      "current_against_reference",
+                      "reference_against_current"
+                    ]
+                  },
+                  "bin_edge_rule": {
+                    "const": "lower_edge_included_last_bin_closed"
+                  }
+                },
+                "required": [
+                  "logarithm_base",
+                  "smoothing_method",
+                  "smoothing_value"
+                ]
+              },
+              "expected_value": {
+                "type": "number"
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "input_kind": {
+                "const": "histogram_counts"
+              },
+              "category_names": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 100000,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+                }
+              },
+              "reference_counts": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 100000,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                }
+              },
+              "current_counts": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 100000,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                }
+              }
+            },
+            "required": [
+              "vector_name",
+              "metric_name",
+              "input_kind",
+              "convention",
+              "expected_value",
+              "category_names",
+              "reference_counts",
+              "current_counts"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "vector_name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,127}$"
+              },
+              "metric_name": {
+                "enum": [
+                  "jensen_shannon_divergence",
+                  "jensen_shannon_distance",
+                  "kullback_leibler_divergence",
+                  "population_stability_index",
+                  "l_infinity_distance"
+                ]
+              },
+              "convention": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "logarithm_base": {
+                    "enum": [
+                      "natural",
+                      "two",
+                      "ten",
+                      "not_used"
+                    ]
+                  },
+                  "smoothing_method": {
+                    "enum": [
+                      "none",
+                      "add_to_every_count",
+                      "replace_zero_proportion"
+                    ]
+                  },
+                  "smoothing_value": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "argument_order": {
+                    "enum": [
+                      "current_against_reference",
+                      "reference_against_current"
+                    ]
+                  },
+                  "bin_edge_rule": {
+                    "const": "lower_edge_included_last_bin_closed"
+                  }
+                },
+                "required": [
+                  "logarithm_base",
+                  "smoothing_method",
+                  "smoothing_value"
+                ]
+              },
+              "expected_value": {
+                "type": "number"
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "input_kind": {
+                "const": "samples"
+              },
+              "reference_samples": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "current_samples": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "bin_edges": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 100001,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "vector_name",
+              "metric_name",
+              "input_kind",
+              "convention",
+              "expected_value",
+              "reference_samples",
+              "current_samples",
+              "bin_edges"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "suite_name",
+    "suite_version",
+    "default_tolerance",
+    "vectors"
+  ]
+}

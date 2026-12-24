@@ -1,0 +1,129 @@
+Repository: drift-metric-conformance-suite - Version 2 - 2026-12-24
+
+REFINEMENT
+
+This document is the plan for improving the design through testing, and the section named RESULTS OF VERSION 0.1.0 records what was found.
+
+TERMS USED IN THIS DOCUMENT
+
+• Test-driven development means writing a failing test first, then the code that makes it pass, then tidying the code.
+
+• The Chicago School of test-driven development tests real parts working together and checks the answers they produce.
+
+• The London School tests one part against stand-in fakes, called mocks, and checks how the part talks to them.
+
+• A property test states a rule that must hold for many generated inputs and lets a tool search for a counterexample.
+
+• A regression is something that used to work and no longer does.
+
+CHICAGO SCHOOL TESTS
+
+These use the real modules together and check results.
+
+• test_identical_inputs_give_zero for all five metrics.
+
+• test_separate_inputs_reach_the_limit, where Jensen-Shannon divergence is one in base two and the L-infinity distance is one.
+
+• test_worked_example, where reference counts 10, 30, 40, 20 against current counts 20, 30, 30, 20 give an L-infinity distance of 0.1, and the other expected values agree with an independent calculation.
+
+• test_two_routes_agree for every shipped vector.
+
+• test_altered_expected_value_is_refused.
+
+• test_tolerance_edges and test_missing_result_is_not_covered.
+
+• test_named_difference_for_base, for square root, for reversed order, and for smoothing value.
+
+• test_emit_twice_then_refuse_altered_file.
+
+• test_report_bytes_are_stable.
+
+LONDON SCHOOL TESTS
+
+These use fakes at the boundary and check the conversation.
+
+• test_command_line_reads_vectors_before_output, with a recording fake storage_adapter.
+
+• test_unreadable_file_gives_exit_code_three, with a fake that refuses to read.
+
+• test_emit_writes_nothing_when_one_file_conflicts, with a fake that records writes.
+
+• test_report_writer_receives_one_report, with a fake writer.
+
+PROPERTY TESTS
+
+• Jensen-Shannon divergence and distance give the same answer when the two inputs are swapped.
+
+• The population stability index gives the same answer when the two inputs are swapped.
+
+• No metric is negative.
+
+• Multiplying every count by the same number leaves the answer unchanged when smoothing_method is none.
+
+COMPARISON WITH OTHER LIBRARIES
+
+After the core tests pass, the shipped vectors are run through SciPy and at least one drift library, using small scripts kept apart from the core.
+
+Each mismatch is examined, and it is recorded as a named convention, a defect in the other library, or a defect in this tool.
+
+Nothing is reported to another project without the Owner's explicit word.
+
+ORDER OF BUILDING
+
+• First, reference_formula and its hand-derived tests.
+
+• Second, vector_file and convention, with the starter vectors.
+
+• Third, output_file, comparison, and report_writer.
+
+• Fourth, named_difference.
+
+• Fifth, input_emitter and command_line.
+
+• Sixth, the platform adapters and their emulator tests.
+
+THE GATE
+
+• All tests pass in both schools.
+
+• Every Must have requirement is implemented.
+
+• The code passes the Annotation Verification conditions of The English Readable Code Commandment.
+
+• Prior art is searched again before the first release, as The No-Reinvention Commandment requires.
+
+• The Definition has been read again and either confirmed or changed through its change log.
+
+RISKS AND WHAT COULD CHANGE THE DESIGN
+
+• Real tools may use settings the convention block cannot express, such as their own bin choosing rules, which would add fields in a later version of the schema.
+
+• A very small tolerance may fail a correct tool that rounds its output, so the report shows the actual difference.
+
+• Adoption is the largest risk, because the suite is useful only if people run it.
+
+RESULTS OF VERSION 0.1.0
+
+Defects and design flaws found while building, each now held by a test.
+
+• Comparing the two routes on the distance itself refuses correct vectors for nearly equal inputs, so squares are compared.
+
+• Without the rule that a candidate must change the answer, a rounding miss could be reported as explained by a smoothing setting that has no effect.
+
+• The object_store client asks for a Google token on upload even when signing is skipped, so the emulator path supplies an empty one.
+
+Comparison with other libraries, run on the 20 histogram vectors.
+
+• SciPy 1.18.1, called with its defaults on raw counts: 10 vectors pass, 6 differ by a named convention, and 4 return infinity because SciPy adds no smoothing.
+
+• Evidently 0.7.23, using its categorical functions: 6 mismatches are named conventions and 4 are not named by the tool.
+
+• The 4 unnamed mismatches are all on vectors with an empty bin. The Evidently code read on this machine replaces a zero share with 0.0001 and does not rescale the shares, which the convention block of version 0.1.0 cannot state.
+
+• Neither result is recorded as a defect in the other library, and nothing was reported to any project.
+
+• success_measure_real_tools_explained of the Definition is therefore NOT fully met.
+
+REFINEMENT CHANGE LOG
+
+• Version 2, 2026-12-24: results added.

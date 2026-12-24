@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vector_list",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "suite_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "suite_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "vectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vector_name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,127}$"
+          },
+          "metric_name": {
+            "enum": [
+              "jensen_shannon_divergence",
+              "jensen_shannon_distance",
+              "kullback_leibler_divergence",
+              "population_stability_index",
+              "l_infinity_distance"
+            ]
+          },
+          "convention": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "logarithm_base": {
+                "enum": [
+                  "natural",
+                  "two",
+                  "ten",
+                  "not_used"
+                ]
+              },
+              "smoothing_method": {
+                "enum": [
+                  "none",
+                  "add_to_every_count",
+                  "replace_zero_proportion"
+                ]
+              },
+              "smoothing_value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "argument_order": {
+                "enum": [
+                  "current_against_reference",
+                  "reference_against_current"
+                ]
+              },
+              "bin_edge_rule": {
+                "const": "lower_edge_included_last_bin_closed"
+              }
+            },
+            "required": [
+              "logarithm_base",
+              "smoothing_method",
+              "smoothing_value"
+            ]
+          }
+        },
+        "required": [
+          "vector_name",
+          "metric_name",
+          "convention"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "suite_name",
+    "suite_version",
+    "vectors"
+  ]
+}

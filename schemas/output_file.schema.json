@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "output_file",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "tool_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vector_name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "enum": [
+                  "NaN",
+                  "Infinity",
+                  "-Infinity"
+                ]
+              }
+            ]
+          },
+          "declared_convention": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "logarithm_base": {
+                "enum": [
+                  "natural",
+                  "two",
+                  "ten",
+                  "not_used"
+                ]
+              },
+              "smoothing_method": {
+                "enum": [
+                  "none",
+                  "add_to_every_count",
+                  "replace_zero_proportion"
+                ]
+              },
+              "smoothing_value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "argument_order": {
+                "enum": [
+                  "current_against_reference",
+                  "reference_against_current"
+                ]
+              },
+              "bin_edge_rule": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+              }
+            },
+            "required": []
+          }
+        },
+        "required": [
+          "vector_name",
+          "value"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "tool_name",
+    "tool_version",
+    "results"
+  ]
+}

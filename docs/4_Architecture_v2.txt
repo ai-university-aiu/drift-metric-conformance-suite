@@ -1,0 +1,139 @@
+Repository: drift-metric-conformance-suite - Version 2 - 2026-12-24
+
+ARCHITECTURE
+
+This document designs the internal structure of drift_metric_conformance_suite, which is the skeleton that the Specification requirements will be built on.
+
+TERMS USED IN THIS DOCUMENT
+
+• A crate is Rust's word for a package of code.
+
+• A module is a named part of a crate, and in this design each module hides one hard or changeable decision behind a small, stable interface.
+
+• A trait is a Rust promise that a piece of code offers a stated set of functions.
+
+• A feature flag is a switch chosen when the program is built that includes or leaves out an optional part of the code.
+
+• An adapter is a thin piece of code that translates between the tool's own stable interface and one platform's services.
+
+CRATE LAYOUT
+
+The repository holds one crate named drift_metric_conformance_suite, which builds one library and one command-line program.
+
+• src/lib.rs publishes the public interface.
+
+• src/main.rs only reads the arguments, calls command_line_run, and exits with the code it returns.
+
+• schemas holds the JSON schemas for the vectors file, the output file, the inputs manifest, the vector list, and the conformance report.
+
+• comparison holds a small Python script, kept apart from the core, that runs two libraries on the vectors, with the results it recorded.
+
+• conformance holds vectors.json, which is both the published suite and data read at run time, together with example results files and expected reports.
+
+• docs holds these seven documents.
+
+MODULE LIST
+
+• command_line hides how arguments become settings and how results become exit codes.
+
+• vector_file hides the form of the vectors file and its verification.
+
+• convention hides the allowed settings and which of them each metric requires.
+
+• reference_formula hides the arithmetic of the five metrics, including binning, smoothing, and summation.
+
+• output_file hides how CSV and JSON results files are read.
+
+• comparison hides the tolerance order and the pass rule.
+
+• named_difference hides the fixed list of other conventions.
+
+• report_writer hides the text and JSON report forms.
+
+• input_emitter hides the names and forms of the emitted input files.
+
+• location hides how a text such as gs://bucket/path, s3://bucket/path, abfss://container/path, or a local path is understood.
+
+• storage_adapter holds the trait for reading, writing, and testing for the existence of files, and its four platform implementations.
+
+• error_model hides the error kinds and their mapping to exit codes.
+
+• strict_json_checking refuses repeated keys and null, and field_reader names the faulty field of a document.
+
+HOW THE PARTS CONNECT
+
+• command_line calls vector_file, which calls convention and reference_formula.
+
+• command_line calls output_file and then comparison, which calls named_difference, which calls reference_formula.
+
+• command_line calls report_writer or input_emitter.
+
+• Only vector_file, output_file, and input_emitter reach files, and they do so only through storage_adapter.
+
+• reference_formula calls nothing outside itself and the mathematics crate, so it can be read and checked alone.
+
+TECHNOLOGY CHOICES
+
+These crates are used by version 0.1.0.
+
+• serde and serde_json for reading and writing JSON.
+
+• csv for reading and writing CSV.
+
+• libm for logarithms, so that every platform computes them with the same code instead of its own system library.
+
+• object_store for the gs, s3, and abfss adapters, behind the feature flags google_cloud, amazon_web_services, and microsoft_azure, all left out of the default build.
+
+• tokio and futures drive the object_store client and are built only with the cloud features.
+
+• jsonschema, proptest, hmac, sha2, and base64 are used in tests only.
+
+• The base feature cloud_storage holds the code the three platform features share.
+
+The command-line arguments are read by hand, because there are only three commands.
+
+PLATFORMS
+
+• Open source software on the user's own machines is the baseline, and it uses local paths.
+
+• Google Cloud Platform uses gs addresses, and the program can run in Google Cloud Build.
+
+• Amazon Web Services uses s3 addresses, and the program can run in AWS CodeBuild.
+
+• Microsoft Azure uses abfss addresses, and the program can run in Azure Pipelines.
+
+The tool needs no database, no secret store of its own, and no running service.
+
+Cloud credentials are taken from each platform's usual environment settings and are never printed or written.
+
+INTERFACES FOR OTHER LANGUAGES
+
+The command line with JSON input and output, together with the published schemas, is the contract that any programming language can use.
+
+The vectors file is itself language-neutral, so a library author can also read it directly in their own tests.
+
+No service with a Representational State Transfer (REST) web interface is offered, because the tool does not run as a service.
+
+SECURITY AND SAFETY
+
+• Every input is treated as data and never executed.
+
+• Size limits are checked before parsing.
+
+• Vector names are restricted to safe characters, so an emitted file name cannot leave the named directory.
+
+• A vectors file from a stranger can state any convention, but it cannot state a wrong expected value, because every value is recomputed.
+
+REFLECTION
+
+Keeping reference_formula as one small self-contained module matters more here than speed, because users will read it to decide whether to believe the suite.
+
+The same module both checks the vectors file and explains mismatches, so a defect in it would affect both, and the two calculation routes and the hand-derived vectors are the guard against that.
+
+ARCHITECTURE CHANGE LOG
+
+• Version 2, 2026-12-24: the modules and crates as built.
+
+• The storage adapter creates files only when they are absent, so no command ever replaces a file, and the local adapter never follows a symbolic link when it looks at an output file.
+
+• With the variable STORAGE_EMULATOR_HOST set, the Google adapter uses an empty token and asks no real service for one. It is for local tests only.
